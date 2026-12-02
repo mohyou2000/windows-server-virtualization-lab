@@ -9,4 +9,5 @@ PowerShell scripts and notes I use to practice Hyper-V, VMware (PowerCLI) and Wi
 - `vmware-powercli/vm-inventory.ps1`: read-only vSphere inventory export
 - `windows-server/Install-ADDS-Lab.ps1`: promote a lab domain controller
 - `windows-server/Get-ServerHealth.ps1`: quick health check (disk, services, uptime)
+- `active-directory/New-LabUsers.ps1`: bulk-create lab AD users from a CSV (reviewed by hand, not executed here, no Windows box)
 - `notes/`: what I learned and what I still want to learn
