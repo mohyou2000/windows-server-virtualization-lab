@@ -1,0 +1,3 @@
+host,cores,memory_gb
+esx01.lab,8,64
+esx02.lab,16,128

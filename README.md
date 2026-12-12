@@ -10,4 +10,23 @@ PowerShell scripts and notes I use to practice Hyper-V, VMware (PowerCLI) and Wi
 - `windows-server/Install-ADDS-Lab.ps1`: promote a lab domain controller
 - `windows-server/Get-ServerHealth.ps1`: quick health check (disk, services, uptime)
 - `active-directory/New-LabUsers.ps1`: bulk-create lab AD users from a CSV
+- `active-directory/Export-ADHealth.ps1`: read-only AD health export (users, computers, groups, privileged groups)
 - `notes/`: what I learned and what I still want to learn
+
+## Reports from saved exports
+
+The PowerShell side can write JSON (`-Json` on the inventory and health scripts), and `reporting/` reads those files anywhere, with no Windows box and no vSphere in the loop:
+
+```bash
+# on a host with PowerCLI
+./vmware-powercli/vm-inventory.ps1 -Server esx01.lab -Json -Out vm-inventory.json
+
+# anywhere with python3
+python3 reporting/vm_inventory_report.py vm-inventory.json --host-capacity hosts.csv --markdown vm-review.md
+```
+
+- `reporting/vm_inventory_report.py`: VM inventory review. Flags VMs with no host, duplicate names, snapshots older than a threshold or stacked too deep, and hosts above a vCPU-per-core or memory ratio when a `host,cores,memory_gb` file is given. Also reads the CSV the inventory script writes without `-Json`.
+- `reporting/ad_health_report.py`: Active Directory review from `Export-ADHealth.ps1`. Flags idle enabled users, old passwords, passwords that never expire, stale computer accounts, empty groups, and a disabled account still sitting in a privileged group.
+- Both print findings with a level, write a Markdown report with `--markdown`, print JSON with `--json`, take `--now` for a reproducible review of an old export, and exit non-zero when something needs action (warnings only count with `--strict`).
+
+`python3 reporting/tests/test_reports.py` runs both against the saved exports in `reporting/tests/fixtures` (42 checks): the findings, the CSV path, the Markdown and JSON output, the exit codes, and the date parsing. `make check` runs it.

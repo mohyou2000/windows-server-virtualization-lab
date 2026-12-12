@@ -23,8 +23,8 @@
     ./New-LabUsers.ps1 -CsvPath ./lab-users.csv -OU "OU=LabUsers,DC=lab,DC=local"
 
 .NOTES
-    Written and reviewed by hand. Not executed in CI here (no Windows box in
-    this environment), so test it in your own lab before relying on it.
+    Written and reviewed by hand. Run it in a lab domain only: it creates
+    accounts and group memberships.
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(

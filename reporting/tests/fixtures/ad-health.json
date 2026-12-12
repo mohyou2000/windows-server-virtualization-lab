@@ -1,0 +1,135 @@
+{
+  "CollectedAt": "2026-12-12T09:00:00",
+  "Domain": "lab.local",
+  "Users": [
+    {
+      "SamAccountName": "aya.bennis",
+      "Name": "Aya Bennis",
+      "Enabled": true,
+      "LastLogonDate": "2026-12-11T08:12:00",
+      "PasswordLastSet": "2026-10-01T09:00:00",
+      "PasswordNeverExpires": false,
+      "MemberOf": [
+        "Lab-Admins"
+      ]
+    },
+    {
+      "SamAccountName": "youssef.idrissi",
+      "Name": "Youssef Idrissi",
+      "Enabled": true,
+      "LastLogonDate": "2026-06-01T10:00:00",
+      "PasswordLastSet": "2025-06-01T10:00:00",
+      "PasswordNeverExpires": false,
+      "MemberOf": [
+        "Lab-Users"
+      ]
+    },
+    {
+      "SamAccountName": "salma.elfassi",
+      "Name": "Salma El Fassi",
+      "Enabled": true,
+      "LastLogonDate": "2026-12-10T17:30:00",
+      "PasswordLastSet": "2026-11-20T08:00:00",
+      "PasswordNeverExpires": true,
+      "MemberOf": [
+        "Lab-Users"
+      ]
+    },
+    {
+      "SamAccountName": "karim.benali",
+      "Name": "Karim Benali",
+      "Enabled": true,
+      "LastLogonDate": null,
+      "PasswordLastSet": "2026-12-01T08:00:00",
+      "PasswordNeverExpires": false,
+      "MemberOf": [
+        "Lab-Operators"
+      ]
+    },
+    {
+      "SamAccountName": "old.admin",
+      "Name": "Old Admin",
+      "Enabled": false,
+      "LastLogonDate": "2025-01-05T09:00:00",
+      "PasswordLastSet": "2025-01-05T09:00:00",
+      "PasswordNeverExpires": true,
+      "MemberOf": [
+        "Domain Admins"
+      ]
+    },
+    {
+      "SamAccountName": "svc-backup",
+      "Name": "Backup service",
+      "Enabled": true,
+      "LastLogonDate": "2026-12-12T02:00:00",
+      "PasswordLastSet": "2024-01-15T09:00:00",
+      "PasswordNeverExpires": true,
+      "MemberOf": [
+        "Lab-Operators"
+      ]
+    }
+  ],
+  "Computers": [
+    {
+      "Name": "LAB-DC01",
+      "SamAccountName": "LAB-DC01$",
+      "Enabled": true,
+      "LastLogonDate": "2026-12-12T07:45:00"
+    },
+    {
+      "Name": "LAB-WS07",
+      "SamAccountName": "LAB-WS07$",
+      "Enabled": true,
+      "LastLogonDate": "2026-08-15T11:00:00"
+    },
+    {
+      "Name": "LAB-TEST02",
+      "SamAccountName": "LAB-TEST02$",
+      "Enabled": true,
+      "LastLogonDate": "2025-11-02T14:00:00"
+    }
+  ],
+  "Groups": [
+    {
+      "Name": "Lab-Admins",
+      "MemberCount": 1,
+      "Members": [
+        "aya.bennis"
+      ]
+    },
+    {
+      "Name": "Lab-Users",
+      "MemberCount": 2,
+      "Members": [
+        "youssef.idrissi",
+        "salma.elfassi"
+      ]
+    },
+    {
+      "Name": "Lab-Operators",
+      "MemberCount": 2,
+      "Members": [
+        "karim.benali",
+        "svc-backup"
+      ]
+    },
+    {
+      "Name": "Lab-Empty",
+      "MemberCount": 0,
+      "Members": []
+    }
+  ],
+  "PrivilegedGroups": [
+    {
+      "Group": "Domain Admins",
+      "Members": [
+        "Administrator",
+        "old.admin"
+      ]
+    },
+    {
+      "Group": "Enterprise Admins",
+      "Members": []
+    }
+  ]
+}

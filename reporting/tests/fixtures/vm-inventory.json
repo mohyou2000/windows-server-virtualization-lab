@@ -1,0 +1,90 @@
+[
+  {
+    "Name": "lab-dc01",
+    "PowerState": "PoweredOn",
+    "NumCpu": 2,
+    "MemoryGB": 4.0,
+    "UsedSpaceGB": 42.5,
+    "VMHost": "esx01.lab",
+    "Folder": "Lab",
+    "Snapshots": []
+  },
+  {
+    "Name": "lab-web01",
+    "PowerState": "PoweredOn",
+    "NumCpu": 4,
+    "MemoryGB": 8.0,
+    "UsedSpaceGB": 61.2,
+    "VMHost": "esx01.lab",
+    "Folder": "Lab",
+    "Snapshots": [
+      {
+        "Name": "before-patch",
+        "Created": "2026-11-20T09:15:00"
+      }
+    ]
+  },
+  {
+    "Name": "lab-db01",
+    "PowerState": "PoweredOn",
+    "NumCpu": 8,
+    "MemoryGB": 32.0,
+    "UsedSpaceGB": 210.0,
+    "VMHost": "esx01.lab",
+    "Folder": "Lab",
+    "Snapshots": [
+      {
+        "Name": "pre-upgrade",
+        "Created": "2026-11-28T18:00:00"
+      },
+      {
+        "Name": "post-upgrade",
+        "Created": "2026-11-29T09:00:00"
+      },
+      {
+        "Name": "keep-for-a-month",
+        "Created": "2026-12-10T10:00:00"
+      }
+    ]
+  },
+  {
+    "Name": "lab-test01",
+    "PowerState": "PoweredOff",
+    "NumCpu": 2,
+    "MemoryGB": 4.0,
+    "UsedSpaceGB": 12.0,
+    "VMHost": "esx02.lab",
+    "Folder": "Lab",
+    "Snapshots": []
+  },
+  {
+    "Name": "lab-web01",
+    "PowerState": "PoweredOff",
+    "NumCpu": 2,
+    "MemoryGB": 2.0,
+    "UsedSpaceGB": 8.0,
+    "VMHost": "esx02.lab",
+    "Folder": "Lab",
+    "Snapshots": []
+  },
+  {
+    "Name": "lab-orphan",
+    "PowerState": "PoweredOff",
+    "NumCpu": 1,
+    "MemoryGB": 1.0,
+    "UsedSpaceGB": 1.0,
+    "VMHost": "",
+    "Folder": "",
+    "Snapshots": []
+  },
+  {
+    "Name": "lab-big",
+    "PowerState": "PoweredOn",
+    "NumCpu": 16,
+    "MemoryGB": 64.0,
+    "UsedSpaceGB": 500.0,
+    "VMHost": "esx02.lab",
+    "Folder": "Lab",
+    "Snapshots": []
+  }
+]

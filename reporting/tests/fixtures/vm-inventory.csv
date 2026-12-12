@@ -1,0 +1,4 @@
+Name,PowerState,NumCpu,MemoryGB,UsedSpaceGB,VMHost,SnapshotCount
+lab-dc01,PoweredOn,2,4.0,42.5,esx01.lab,0
+lab-web01,PoweredOff,4,8.0,61.2,esx02.lab,1
+lab-orphan,PoweredOff,1,1.0,1.0,,0
