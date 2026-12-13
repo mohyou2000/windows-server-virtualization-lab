@@ -4,6 +4,14 @@
 
 PowerShell scripts and notes I use to practice Hyper-V, VMware (PowerCLI) and Windows Server administration in a home lab. These are learning exercises, not production experience. Test in a lab only.
 
+## Checks you can run here
+
+```bash
+make check
+```
+
+42 checks over saved exports, with no Windows box and no vSphere: the VM inventory review and the AD health review, their CSV path, Markdown and JSON output, exit codes and date parsing. Needs `python3`.
+
 - `hyper-v/New-LabVM.ps1`: create a Gen 2 VM from an ISO
 - `hyper-v/Get-VMReport.ps1`: VM inventory and resource report
 - `vmware-powercli/vm-inventory.ps1`: read-only vSphere inventory export
