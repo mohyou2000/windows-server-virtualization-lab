@@ -38,3 +38,12 @@ python3 reporting/vm_inventory_report.py vm-inventory.json --host-capacity hosts
 - Both print findings with a level, write a Markdown report with `--markdown`, print JSON with `--json`, take `--now` for a reproducible review of an old export, and exit non-zero when something needs action (warnings only count with `--strict`).
 
 `python3 reporting/tests/test_reports.py` runs both against the saved exports in `reporting/tests/fixtures` (42 checks): the findings, the CSV path, the Markdown and JSON output, the exit codes, and the date parsing. `make check` runs it.
+
+## Other labs in this series
+
+- [zabbix-monitoring-lab](https://github.com/mohyou2000/zabbix-monitoring-lab) - Compose Zabbix stack, hand-written templates, a Python API toolkit, and NOC checks that run against a saved `/proc` tree.
+- [grafana-prometheus-lab](https://github.com/mohyou2000/grafana-prometheus-lab) - Provisioned Grafana with Prometheus and Zabbix datasources, dashboards as JSON, and an alert rule audit that runs on the files.
+- [log-pipeline-lab](https://github.com/mohyou2000/log-pipeline-lab) - Fluentd to OpenSearch log pipeline, with the index template and dashboards kept in the repo and checked without OpenSearch.
+- [ansible-zabbix-agent](https://github.com/mohyou2000/ansible-zabbix-agent) - Ansible role that rolls out Zabbix Agent 2 on Debian/Ubuntu, with host registration through the JSON-RPC API.
+
+Each one stands alone: its own compose file or playbook, its own checks, nothing shared between them.
