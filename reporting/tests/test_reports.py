@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Offline test of the report scripts against saved exports.
 
-Runs reporting/vm_inventory_report.py and reporting/ad_health_report.py as
-commands, the way they are used, against the fixtures in tests/fixtures. No
+Runs reporting/vm_inventory_report.py, reporting/ad_health_report.py and
+reporting/server_health_report.py as commands, the way they are used, against
+the fixtures in tests/fixtures. No
 vSphere, no domain controller, no PowerShell. Run from the repo root:
 
     python3 reporting/tests/test_reports.py
@@ -19,12 +20,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 VM_REPORT = os.path.join(REPO, "reporting", "vm_inventory_report.py")
 AD_REPORT = os.path.join(REPO, "reporting", "ad_health_report.py")
+HEALTH_REPORT = os.path.join(REPO, "reporting", "server_health_report.py")
 FINDINGS = os.path.join(REPO, "reporting", "findings.py")
 FIXTURES = os.path.join(HERE, "fixtures")
 VM_JSON = os.path.join(FIXTURES, "vm-inventory.json")
 VM_CSV = os.path.join(FIXTURES, "vm-inventory.csv")
 CAPACITY = os.path.join(FIXTURES, "host-capacity.csv")
 AD_JSON = os.path.join(FIXTURES, "ad-health.json")
+HEALTH_JSON = os.path.join(FIXTURES, "server-health.json")
 NOW = "2026-12-12T09:00:00"
 
 failures = []
@@ -161,6 +164,65 @@ def main():
             handle.write("{not json")
         proc = run(AD_REPORT, broken)
         check("an AD file that is not JSON exits 2", proc.returncode == 2)
+
+    # ---- server health -----------------------------------------------------
+    proc = run(HEALTH_REPORT, HEALTH_JSON)
+    check("the health report exits 1 on a finding that needs action", proc.returncode == 1)
+    check("a snapshot with 3 volumes is summarised",
+          "server-health.json (3 volume(s))" in proc.stdout)
+    check("a volume under the floor is an error",
+          "ERROR   C: volume almost full: 3.2 free of 80.0 GB (4.0%)" in proc.stdout)
+    check("a volume between the two thresholds is a warning",
+          "WARNING E: volume filling up: 24.0 free of 200.0 GB (12.0%)" in proc.stdout)
+    check("a volume with room is only reported as info",
+          "INFO    D: 210.5 free of 500.0 GB (42.1%)" in proc.stdout)
+    check("stopped automatic services are an error, by name",
+          "ERROR   services: 2 automatic service(s) not running" in proc.stdout
+          and "- Spooler" in proc.stdout and "- WinRM" in proc.stdout)
+    check("uptime past the limit is a warning",
+          "WARNING uptime: 47.3 days without a restart (limit 30.0)" in proc.stdout)
+
+    with tempfile.TemporaryDirectory() as workdir:
+        clean_path = os.path.join(workdir, "clean.json")
+        with open(clean_path, "w") as handle:
+            json.dump({"Host": "LAB-FS01", "CollectedAt": "2026-12-10T08:30:00",
+                       "UptimeDays": 3.5,
+                       "Disks": [{"DeviceID": "C:", "SizeGB": 100.0, "FreeGB": 60.0}],
+                       "StoppedServices": []}, handle)
+        proc = run(HEALTH_REPORT, clean_path)
+        check("a clean snapshot exits 0", proc.returncode == 0)
+        check("a clean snapshot has no errors", "0 error(s)" in proc.stdout)
+
+        proc = run(HEALTH_REPORT, clean_path, "--strict")
+        check("--strict still exits 0 when nothing is wrong", proc.returncode == 0)
+
+        markdown_path = os.path.join(workdir, "health.md")
+        proc = run(HEALTH_REPORT, HEALTH_JSON, "--markdown", markdown_path)
+        check("--markdown writes a report", os.path.exists(markdown_path))
+        with open(markdown_path) as handle:
+            report = handle.read()
+        check("the Markdown report names the host", "LAB-DC01" in report)
+
+        proc = run(HEALTH_REPORT, HEALTH_JSON, "--json")
+        check("--json prints findings and counts", '"counts"' in proc.stdout)
+        check("--json keeps the levels",
+              json.loads(proc.stdout)["counts"]["error"] == 2)
+
+        zero_path = os.path.join(workdir, "zero.json")
+        with open(zero_path, "w") as handle:
+            json.dump({"Host": "LAB-X", "UptimeDays": 1,
+                       "Disks": [{"DeviceID": "C:", "SizeGB": 0, "FreeGB": 0}],
+                       "StoppedServices": []}, handle)
+        proc = run(HEALTH_REPORT, zero_path)
+        check("a volume with no size does not crash the report", proc.returncode in (0, 1))
+        check("a volume with no size is reported",
+              "C: volume almost full" in proc.stdout)
+
+        broken_path = os.path.join(workdir, "broken.json")
+        with open(broken_path, "w") as handle:
+            handle.write("{not json")
+        proc = run(HEALTH_REPORT, broken_path)
+        check("a snapshot that is not JSON exits 2", proc.returncode == 2)
 
     # ---- shared date parsing ----------------------------------------------
     spec = importlib.util.spec_from_file_location("findings", FINDINGS)

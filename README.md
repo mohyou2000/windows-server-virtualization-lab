@@ -10,13 +10,13 @@ PowerShell scripts and notes I use to practice Hyper-V, VMware (PowerCLI) and Wi
 make check
 ```
 
-42 checks over saved exports, with no Windows box and no vSphere: the VM inventory review and the AD health review, their CSV path, Markdown and JSON output, exit codes and date parsing. Needs `python3`.
+59 checks over saved exports, with no Windows box and no vSphere: the VM inventory, AD health and server health reviews, the CSV path, Markdown and JSON output, exit codes and date parsing. Needs `python3`.
 
 - `hyper-v/New-LabVM.ps1`: create a Gen 2 VM from an ISO
 - `hyper-v/Get-VMReport.ps1`: VM inventory and resource report
 - `vmware-powercli/vm-inventory.ps1`: read-only vSphere inventory export
 - `windows-server/Install-ADDS-Lab.ps1`: promote a lab domain controller
-- `windows-server/Get-ServerHealth.ps1`: quick health check (disk, services, uptime)
+- `windows-server/Get-ServerHealth.ps1`: quick health check (disk, services, uptime), `-Json` for the review tool
 - `active-directory/New-LabUsers.ps1`: bulk-create lab AD users from a CSV
 - `active-directory/Export-ADHealth.ps1`: read-only AD health export (users, computers, groups, privileged groups)
 - `notes/`: what I learned and what I still want to learn
@@ -35,9 +35,12 @@ python3 reporting/vm_inventory_report.py vm-inventory.json --host-capacity hosts
 
 - `reporting/vm_inventory_report.py`: VM inventory review. Flags VMs with no host, duplicate names, snapshots older than a threshold or stacked too deep, and hosts above a vCPU-per-core or memory ratio when a `host,cores,memory_gb` file is given. Also reads the CSV the inventory script writes without `-Json`.
 - `reporting/ad_health_report.py`: Active Directory review from `Export-ADHealth.ps1`. Flags idle enabled users, old passwords, passwords that never expire, stale computer accounts, empty groups, and a disabled account still sitting in a privileged group.
-- Both print findings with a level, write a Markdown report with `--markdown`, print JSON with `--json`, take `--now` for a reproducible review of an old export, and exit non-zero when something needs action (warnings only count with `--strict`).
+- `reporting/server_health_report.py`: server health review from `Get-ServerHealth.ps1 -Json`. Flags a volume under the free-space floor or filling up, automatic services that are not running, and an uptime long enough to mean patching or a pending reboot was missed.
+- All three print findings with a level, write a Markdown report with `--markdown`, print JSON with `--json`, and exit non-zero when something needs action (warnings only count with `--strict`). The first two take `--now` for a reproducible review of an old export.
 
-`python3 reporting/tests/test_reports.py` runs both against the saved exports in `reporting/tests/fixtures` (42 checks): the findings, the CSV path, the Markdown and JSON output, the exit codes, and the date parsing. `make check` runs it.
+`python3 reporting/tests/test_reports.py` runs all three against the saved exports in `reporting/tests/fixtures` (59 checks): the findings, the CSV path, the Markdown and JSON output, the exit codes, and the date parsing. `make check` runs it.
+
+`docs/how-it-fits.md` has the one-page map: the PowerShell half that writes the exports, the Python half that reads them, and what each review flags.
 
 ## Other labs in this series
 

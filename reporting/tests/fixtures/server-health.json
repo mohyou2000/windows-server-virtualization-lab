@@ -1,0 +1,26 @@
+{
+  "Host": "LAB-DC01",
+  "CollectedAt": "2026-12-10T08:30:00+01:00",
+  "UptimeDays": 47.3,
+  "Disks": [
+    {
+      "DeviceID": "C:",
+      "SizeGB": 80.0,
+      "FreeGB": 3.2
+    },
+    {
+      "DeviceID": "D:",
+      "SizeGB": 500.0,
+      "FreeGB": 210.5
+    },
+    {
+      "DeviceID": "E:",
+      "SizeGB": 200.0,
+      "FreeGB": 24.0
+    }
+  ],
+  "StoppedServices": [
+    "Spooler",
+    "WinRM"
+  ]
+}
