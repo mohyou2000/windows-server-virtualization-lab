@@ -4,3 +4,4 @@
 
 check:
 	python3 reporting/tests/test_reports.py
+	python3 scripts/check_scripts.py

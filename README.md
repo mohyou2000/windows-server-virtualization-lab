@@ -10,7 +10,7 @@ PowerShell scripts and notes I use to practice Hyper-V, VMware (PowerCLI) and Wi
 make check
 ```
 
-59 checks over saved exports, with no Windows box and no vSphere: the VM inventory, AD health and server health reviews, the CSV path, Markdown and JSON output, exit codes and date parsing. Needs `python3`.
+143 checks with no Windows box and no vSphere: 59 over the saved exports (the VM inventory, AD health and server health reviews, the CSV path, Markdown and JSON output, exit codes and date parsing) and 84 static checks on the PowerShell scripts (every script mentioned in the docs, every documented path present, balanced brackets, ConvertTo-Json with -Depth, and the JSON keys each export writes still covering what its Python reader asks for). Needs `python3`.
 
 - `hyper-v/New-LabVM.ps1`: create a Gen 2 VM from an ISO
 - `hyper-v/Get-VMReport.ps1`: VM inventory and resource report
