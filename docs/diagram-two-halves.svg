@@ -1,0 +1,59 @@
+<!-- Hand-written diagram: edit the shapes here. Renders inline on GitHub. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="550" viewBox="0 0 970 550" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444444"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="970" height="550" fill="#ffffff"/>
+  <rect x="30" y="56" width="240" height="140" rx="10" fill="#ffffff" stroke="#333333" stroke-width="1.6"/>
+  <text x="150" y="82" font-size="16" font-weight="bold" fill="#111111" text-anchor="middle">the collecting half</text>
+  <text x="150" y="105" font-size="13.5" fill="#333333" text-anchor="middle">PowerShell where the systems are</text>
+  <text x="150" y="124" font-size="13.5" fill="#333333" text-anchor="middle">Hyper-V, PowerCLI, AD,</text>
+  <text x="150" y="143" font-size="13.5" fill="#333333" text-anchor="middle">server health</text>
+  <text x="150" y="162" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#555555" text-anchor="middle">-Json or CSV export</text>
+  <rect x="350" y="56" width="250" height="140" rx="10" fill="#ffffff" stroke="#333333" stroke-width="1.6"/>
+  <text x="475" y="82" font-size="16" font-weight="bold" fill="#111111" text-anchor="middle">the exports</text>
+  <text x="475" y="105" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#555555" text-anchor="middle">vm-inventory.json or .csv</text>
+  <text x="475" y="124" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#555555" text-anchor="middle">ad-health.json</text>
+  <text x="475" y="143" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#555555" text-anchor="middle">server-health.json</text>
+  <text x="475" y="162" font-size="13.5" fill="#333333" text-anchor="middle">plain files, nothing else</text>
+  <rect x="680" y="56" width="260" height="140" rx="10" fill="#ffffff" stroke="#333333" stroke-width="1.6"/>
+  <text x="810" y="82" font-size="16" font-weight="bold" fill="#111111" text-anchor="middle">the reviewing half</text>
+  <text x="810" y="105" font-size="13.5" fill="#333333" text-anchor="middle">reporting/*.py, python3 anywhere</text>
+  <text x="810" y="124" font-size="13.5" fill="#333333" text-anchor="middle">vm inventory, AD health,</text>
+  <text x="810" y="143" font-size="13.5" fill="#333333" text-anchor="middle">server health</text>
+  <text x="810" y="162" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#555555" text-anchor="middle">shared: reporting/findings.py</text>
+  <rect x="30" y="300" width="240" height="140" rx="10" fill="#ffffff" stroke="#333333" stroke-width="1.6"/>
+  <text x="150" y="326" font-size="16" font-weight="bold" fill="#111111" text-anchor="middle">static checks</text>
+  <text x="150" y="349" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#555555" text-anchor="middle">scripts/check_scripts.py</text>
+  <text x="150" y="368" font-size="13.5" fill="#333333" text-anchor="middle">84 checks on the .ps1 files:</text>
+  <text x="150" y="387" font-size="13.5" fill="#333333" text-anchor="middle">docs, paths, brackets, -Depth,</text>
+  <text x="150" y="406" font-size="13.5" fill="#333333" text-anchor="middle">the JSON keys they write</text>
+  <rect x="350" y="300" width="250" height="140" rx="10" fill="#ffffff" stroke="#333333" stroke-width="1.6"/>
+  <text x="475" y="326" font-size="16" font-weight="bold" fill="#111111" text-anchor="middle">saved exports</text>
+  <text x="475" y="349" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#555555" text-anchor="middle">reporting/tests/fixtures/</text>
+  <text x="475" y="368" font-size="13.5" fill="#333333" text-anchor="middle">the same shape as the real</text>
+  <text x="475" y="387" font-size="13.5" fill="#333333" text-anchor="middle">thing, so the reviews can be</text>
+  <text x="475" y="406" font-size="13.5" fill="#333333" text-anchor="middle">run without a Windows box</text>
+  <rect x="680" y="300" width="260" height="140" rx="10" fill="#ffffff" stroke="#333333" stroke-width="1.6"/>
+  <text x="810" y="326" font-size="16" font-weight="bold" fill="#111111" text-anchor="middle">what comes out</text>
+  <text x="810" y="349" font-size="13.5" fill="#333333" text-anchor="middle">text, --json or --markdown</text>
+  <text x="810" y="368" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#555555" text-anchor="middle">exit 0 nothing to do</text>
+  <text x="810" y="387" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#555555" text-anchor="middle">exit 1 something does</text>
+  <text x="810" y="406" font-size="11.5" font-family="DejaVu Sans Mono, monospace" fill="#555555" text-anchor="middle">exit 2 unreadable input</text>
+  <path d="M 150 300 L 150 200" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#arrow)" />
+  <text x="162" y="254" font-size="12.5" fill="#666666" text-anchor="start">reads the .ps1 files</text>
+  <path d="M 270 126 L 346 126" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#arrow)" />
+  <text x="308" y="114" font-size="12.5" fill="#666666" text-anchor="middle">writes</text>
+  <path d="M 600 126 L 676 126" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#arrow)" />
+  <text x="638" y="114" font-size="12.5" fill="#666666" text-anchor="middle">reads</text>
+  <path d="M 810 196 L 810 296" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#arrow)" />
+  <text x="822" y="250" font-size="12.5" fill="#666666" text-anchor="start">decides</text>
+  <path d="M 475 300 L 475 200" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#arrow)" />
+  <text x="487" y="254" font-size="12.5" fill="#666666" text-anchor="start">same shape</text>
+  <text x="30" y="30" font-size="13.5" fill="#555555">Two halves joined by a file, and what each one is allowed to do</text>
+  <text x="30" y="482" font-size="12.5" fill="#777777">The PowerShell half decides nothing; the reviewing half touches no system.</text>
+  <text x="30" y="504" font-size="12.5" fill="#777777">That split is why the reviews run here on saved exports, and why the static checks compare</text>
+  <text x="30" y="526" font-size="12.5" fill="#777777">the JSON keys the scripts write with the keys the reviews read.</text>
+</svg>

@@ -2,16 +2,17 @@
 
 > Lab / learning project built on a personal test environment. Not production work and contains no employer data.
 
-PowerShell scripts and notes I use to practice Hyper-V, VMware (PowerCLI) and Windows Server administration in a home lab. These are learning exercises, not production experience. Test in a lab only.
+PowerShell scripts for Hyper-V, PowerCLI, Active Directory and Windows Server in a home lab, and a Python half that reads what they export and says what needs attention. Learning exercises, not production experience: test in a lab only.
 
-## Checks you can run here
+Three things it is built around:
 
-```bash
-make check
-```
+- Two halves joined by a file. The PowerShell side runs where the systems are and writes JSON or CSV; the reviewing side runs anywhere with `python3`. Nothing in `reporting/` talks to Hyper-V, vSphere or a domain controller, and no script decides what is wrong.
+- One shape out of three reviews. Every report prints findings with a level, offers text, `--json` or `--markdown`, and exits 0 when nothing needs action, 1 when something does (warnings only count with `--strict`) and 2 when the input cannot be read, so a report can gate a pipeline.
+- Both halves are checked without a Windows box. The reviews run on saved exports, and 84 static checks read the `.ps1` files themselves: every script the docs mention, every documented path, balanced brackets, `ConvertTo-Json -Depth`, and the JSON keys each export writes still covering what its reader asks for.
 
-143 checks with no Windows box and no vSphere: 59 over the saved exports (the VM inventory, AD health and server health reviews, the CSV path, Markdown and JSON output, exit codes and date parsing) and 84 static checks on the PowerShell scripts (every script mentioned in the docs, every documented path present, balanced brackets, ConvertTo-Json with -Depth, and the JSON keys each export writes still covering what its Python reader asks for). Needs `python3`.
+![Two halves joined by a file, and what each one is allowed to do](docs/diagram-two-halves.svg)
 
+## What is here
 - `hyper-v/New-LabVM.ps1`: create a Gen 2 VM from an ISO
 - `hyper-v/Get-VMReport.ps1`: VM inventory and resource report
 - `vmware-powercli/vm-inventory.ps1`: read-only vSphere inventory export
@@ -41,6 +42,14 @@ python3 reporting/vm_inventory_report.py vm-inventory.json --host-capacity hosts
 `python3 reporting/tests/test_reports.py` runs all three against the saved exports in `reporting/tests/fixtures` (59 checks): the findings, the CSV path, the Markdown and JSON output, the exit codes, and the date parsing. `make check` runs it.
 
 `docs/how-it-fits.md` has the one-page map: the PowerShell half that writes the exports, the Python half that reads them, and what each review flags.
+
+## Checks you can run here
+
+```bash
+make check
+```
+
+143 checks with no Windows box and no vSphere: 59 over the saved exports (the VM inventory, AD health and server health reviews, the CSV path, Markdown and JSON output, exit codes and date parsing) and 84 static checks on the PowerShell scripts (every script mentioned in the docs, every documented path present, balanced brackets, ConvertTo-Json with -Depth, and the JSON keys each export writes still covering what its Python reader asks for). Needs `python3`.
 
 ## Other labs in this series
 
